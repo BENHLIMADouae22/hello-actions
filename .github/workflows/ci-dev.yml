@@ -1,0 +1,25 @@
+name: CI (dev)
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [web]  # vérifie aussi les PR dev -> web
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Vérifications ultra-simples pour l'exemple
+      - name: Basic checks
+        run: |
+          test -f site/index.html
+          grep -q "Hello World" site/index.html
+
+      # Optionnel : publier l'artefact "site/" pour déboguer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
